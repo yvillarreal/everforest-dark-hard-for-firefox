@@ -1,65 +1,72 @@
 # Everforest Dark Hard for Firefox
 
-Un tema estático, limpio y privado para Firefox basado en la paleta
-Everforest Dark Hard que ya utilizas en Ghostty, Sublime Text y Codex.
+English | [Español](README.es.md)
 
-## Características
+A clean, static Firefox theme inspired by the Everforest Dark Hard palette.
+It brings deep green-gray surfaces, warm text, and natural accents to the
+browser interface.
 
-- Pestaña activa, pestañas inactivas y línea de selección.
-- Barra de navegación, URL y estados de enfoque.
-- Botones, iconos, separadores y estados de atención.
-- Menús emergentes y elementos resaltados.
-- Panel lateral y nueva pestaña.
-- Esquema oscuro para la interfaz y las páginas internas compatibles.
-- Sin JavaScript, permisos, conexiones externas ni recopilación de datos.
+## Features
 
-## Paleta
+- Active and inactive tabs with a clear selection line.
+- Navigation toolbar, address field, focus, and selection states.
+- Buttons, icons, separators, loading, and attention states.
+- Pop-up menus and highlighted menu items.
+- Sidebar and new-tab surfaces.
+- Dark color scheme for the Firefox interface and compatible internal pages.
+- No JavaScript, permissions, external connections, or data collection.
 
-| Rol | Color |
+## Palette
+
+| Role | Color |
 | --- | --- |
-| Fondo profundo | `#1E2326` |
-| Fondo principal | `#272E33` |
-| Superficie | `#2E383C` |
-| Superficie elevada | `#374145` |
-| Texto principal | `#D3C6AA` |
-| Texto atenuado | `#859289` |
-| Verde/acento | `#A7C080` |
-| Aqua/iconos | `#83C092` |
-| Amarillo/atención | `#DBBC7F` |
-| Rojo/error | `#E67E80` |
+| Deep background | `#1E2326` |
+| Main background | `#272E33` |
+| Surface | `#2E383C` |
+| Elevated surface | `#374145` |
+| Primary text | `#D3C6AA` |
+| Muted text | `#859289` |
+| Green accent | `#A7C080` |
+| Aqua accent/icons | `#83C092` |
+| Yellow/attention | `#DBBC7F` |
+| Red/error accent | `#E67E80` |
 
-## Prueba local
+## Local testing
 
-1. Abre `about:debugging` en Firefox.
-2. Selecciona **Este Firefox**.
-3. Pulsa **Cargar complemento temporal**.
-4. Selecciona `manifest.json` en este repositorio.
-5. Abre `about:addons`, entra en **Temas** y activa el tema.
+1. Open `about:debugging` in Firefox.
+2. Select **This Firefox**.
+3. Click **Load Temporary Add-on**.
+4. Select `manifest.json` from this repository.
+5. Open `about:addons`, choose **Themes**, and activate the theme.
 
-La carga temporal se elimina al cerrar Firefox. Para una instalación permanente
-en Firefox Release o Beta, el paquete debe estar firmado por Mozilla.
+The temporary installation is removed when Firefox closes.
 
-## Publicación personal en AMO
+## Contributing
 
-La primera publicación prevista es **self-distribution / unlisted**. En AMO:
+Issues and pull requests are welcome. For a focused change, please include:
 
-1. Abre **Submit a New Theme** desde el Add-on Developer Hub.
-2. Sube el paquete `.xpi` generado en `dist/`.
-3. Usa `amo-metadata.json` para completar el resumen, descripción, categoría,
-   licencia y notas para revisores.
-4. Descarga el `.xpi` firmado por Mozilla y conserva el mismo identificador en
-   futuras versiones.
+- a short explanation of the visual or accessibility improvement;
+- screenshots when the change affects the browser interface;
+- confirmation that the theme remains static and self-contained;
+- the result of `npx web-ext lint --source-dir .`.
 
-El correo de soporte se introduce manualmente en AMO y no forma parte del
-paquete ni del código.
+Please do not add scripts, broad permissions, remote resources, analytics, or
+third-party artwork without documenting the reason and its license.
 
-## Desarrollo
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow.
 
-El tema no contiene código ejecutable. Para validar los archivos:
+## Development
+
+The theme contains no executable code. Validate the source with:
 
 ```bash
 npx web-ext lint --source-dir .
 ```
 
-La atribución y las condiciones de uso están en [NOTICE.md](NOTICE.md) y
-[LICENSE](LICENSE).
+The distributable package is available in `dist/`.
+
+## License and attribution
+
+The theme files are distributed under the MIT License. The palette attribution
+is documented in [NOTICE.md](NOTICE.md), and the complete license is available
+in [LICENSE](LICENSE).
