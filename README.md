@@ -24,6 +24,7 @@ browser interface.
 | Main background | `#272E33` |
 | Surface | `#2E383C` |
 | Elevated surface | `#374145` |
+| Selected control surface | `#5D6A61` |
 | Primary text | `#D3C6AA` |
 | Muted text | `#859289` |
 | Green accent | `#A7C080` |
@@ -84,3 +85,7 @@ The distributable package is available in `dist/`.
 The theme files are distributed under the MIT License. The palette attribution
 is documented in [NOTICE.md](NOTICE.md), and the complete license is available
 in [LICENSE](LICENSE).
+
+The theme controls Firefox UI colors only. External favicons, such as a GitHub
+favicon, keep their original artwork; selected-tab and control surfaces are
+chosen to preserve contrast with dark icons.

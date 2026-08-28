@@ -24,6 +24,7 @@ naturales a la interfaz del navegador.
 | Fondo principal | `#272E33` |
 | Superficie | `#2E383C` |
 | Superficie elevada | `#374145` |
+| Superficie de control seleccionado | `#5D6A61` |
 | Texto principal | `#D3C6AA` |
 | Texto atenuado | `#859289` |
 | Acento verde | `#A7C080` |
@@ -87,3 +88,8 @@ El paquete distribuible se encuentra en `dist/`.
 Los archivos del tema se distribuyen bajo la licencia MIT. La atribución de la
 paleta está documentada en [NOTICE.md](NOTICE.md), y la licencia completa está
 en [LICENSE](LICENSE).
+
+El tema solo controla los colores de la interfaz de Firefox. Los favicons
+externos, como el de GitHub, conservan su diseño original; las superficies de
+pestaña y controles seleccionados se eligieron para mantener el contraste con
+iconos oscuros.

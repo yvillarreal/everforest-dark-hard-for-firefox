@@ -13,8 +13,8 @@
   "version": {
     "license": "MIT",
     "release_notes": {
-      "en-US": "Initial release of the Everforest Dark Hard Firefox theme.",
-      "es": "Primera versión del tema Everforest Dark Hard para Firefox."
+      "en-US": "Improved contrast for selected tabs and toolbar controls, especially with dark external icons.",
+      "es": "Mejora del contraste en pestañas seleccionadas y controles de la barra, especialmente con iconos externos oscuros."
     },
     "approval_notes": "Static theme only. No JavaScript, permissions, network access, remote resources, or data collection. The palette is an independent port inspired by Everforest; attribution and license are included in NOTICE.md and LICENSE."
   }
