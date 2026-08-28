@@ -41,6 +41,22 @@ naturales a la interfaz del navegador.
 
 La instalación temporal se elimina al cerrar Firefox.
 
+## Releases
+
+Los releases se preparan después de fusionar en `main` una actualización de
+versión:
+
+1. Actualiza el campo `version` de `manifest.json` con `MAJOR.MINOR.PATCH`.
+2. Abre **Actions → Release Firefox theme → Run workflow**.
+3. Introduce la misma versión sin el prefijo `v`, por ejemplo `1.1.0`.
+4. Marca **pre-release** únicamente si la versión aún no está lista para uso
+   general.
+
+El workflow valida el código, ejecuta `web-ext lint`, genera un `.xpi` limpio,
+crea el tag correspondiente `v<version>`, sube el paquete y el checksum, y
+genera las notas a partir de los pull requests fusionados. Es manual de forma
+intencional para que los commits normales no creen releases innecesarios.
+
 ## Contribuciones
 
 Las issues y los pull requests son bienvenidos. Para mantener los cambios

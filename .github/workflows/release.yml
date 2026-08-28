@@ -1,0 +1,150 @@
+name: Release Firefox theme
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "SemVer version from manifest.json, without the v prefix"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark the GitHub release as a pre-release"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firefox-theme-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      RELEASE_PRERELEASE: ${{ inputs.prerelease }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate release input and source
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "$GITHUB_REF_NAME" != "main" ]]; then
+            echo "::error::Releases must be created from the main branch."
+            exit 1
+          fi
+
+          if [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version must use the format MAJOR.MINOR.PATCH, for example 1.1.0."
+            exit 1
+          fi
+
+          manifest_version="$(jq -r '.version // empty' manifest.json)"
+          if [[ "$manifest_version" != "$RELEASE_VERSION" ]]; then
+            echo "::error::Input version $RELEASE_VERSION does not match manifest.json version $manifest_version."
+            exit 1
+          fi
+
+          if [[ "$(jq -r '.manifest_version // empty' manifest.json)" != "2" ]]; then
+            echo "::error::This workflow packages the Manifest V2 Firefox theme."
+            exit 1
+          fi
+
+      - name: Lint theme
+        shell: bash
+        run: npx --yes web-ext@10.6.0 lint --source-dir .
+
+      - name: Build and verify XPI
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          package="dist/everforest-dark-hard-for-firefox-${RELEASE_VERSION}.xpi"
+          checksums="dist/SHA256SUMS"
+
+          rm -f "$package" "$checksums"
+          zip -q -r "$package" \
+            manifest.json \
+            icons/everforest-dark-hard-32.png \
+            icons/everforest-dark-hard-64.png \
+            LICENSE \
+            NOTICE.md
+
+          if [[ "$(unzip -Z1 "$package" | head -n1)" != "manifest.json" ]]; then
+            echo "::error::manifest.json must be at the XPI root."
+            exit 1
+          fi
+
+          if unzip -Z1 "$package" | grep -Eq '(^|/)[^/]+\.js$'; then
+            echo "::error::The theme package must not contain JavaScript."
+            exit 1
+          fi
+
+          unzip -t "$package"
+          (
+            cd dist
+            sha256sum "$(basename "$package")" > "$(basename "$checksums")"
+            sha256sum -c "$(basename "$checksums")"
+          )
+
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+          echo "checksums=$checksums" >> "$GITHUB_OUTPUT"
+          echo "tag=v${RELEASE_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Create release tag
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.package.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          if git ls-remote --exit-code --refs origin "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            tag_commit="$(git rev-list -n 1 "$RELEASE_TAG")"
+            if [[ "$tag_commit" != "$GITHUB_SHA" ]]; then
+              echo "::error::Tag $RELEASE_TAG already exists on a different commit."
+              exit 1
+            fi
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$RELEASE_TAG" "$GITHUB_SHA" -m "Everforest Dark Hard for Firefox $RELEASE_TAG"
+            git push origin "$RELEASE_TAG"
+          fi
+
+      - name: Publish GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.package.outputs.tag }}
+          PACKAGE_PATH: ${{ steps.package.outputs.package }}
+          CHECKSUM_PATH: ${{ steps.package.outputs.checksums }}
+        run: |
+          set -euo pipefail
+
+          release_args=(
+            "$RELEASE_TAG"
+            "$PACKAGE_PATH"
+            "$CHECKSUM_PATH"
+            --verify-tag
+            --title "Everforest Dark Hard for Firefox $RELEASE_TAG"
+            --generate-notes
+          )
+
+          if [[ "$RELEASE_PRERELEASE" == "true" ]]; then
+            release_args+=(--prerelease)
+          fi
+
+          gh release create "${release_args[@]}"

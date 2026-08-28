@@ -41,6 +41,20 @@ browser interface.
 
 The temporary installation is removed when Firefox closes.
 
+## Releases
+
+Releases are prepared after a version update has been merged into `main`:
+
+1. Update the `version` field in `manifest.json` using `MAJOR.MINOR.PATCH`.
+2. Open **Actions → Release Firefox theme → Run workflow**.
+3. Enter the same version without the `v` prefix, for example `1.1.0`.
+4. Mark **pre-release** only when the version is not ready for general use.
+
+The workflow validates the source, runs `web-ext lint`, builds a clean `.xpi`,
+creates the matching `v<version>` tag, uploads the package and checksum, and
+generates release notes from merged pull requests. It is intentionally manual
+so ordinary commits do not create unnecessary releases.
+
 ## Contributing
 
 Issues and pull requests are welcome. For a focused change, please include:
