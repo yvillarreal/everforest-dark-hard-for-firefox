@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Everforest Dark Hard</title>
+  <desc id="desc">Minimal evergreen forest mark on a dark green-gray background.</desc>
+  <rect width="64" height="64" rx="14" fill="#1E2326"/>
+  <path d="M13 46h38" fill="none" stroke="#4F5B58" stroke-width="2" stroke-linecap="round"/>
+  <path d="M18 43 27 22l9 21H18Z" fill="#83C092"/>
+  <path d="m27 18 7 16h-5l6 9H21l6-9h-5l5-16Z" fill="#A7C080"/>
+  <path d="M35 43 45 20l9 23H35Z" fill="#7FBBB3"/>
+  <path d="M44 16 50 31h-4l5 8H37l5-8h-4l6-15Z" fill="#A7C080"/>
+  <circle cx="15" cy="17" r="3" fill="#DBBC7F"/>
+</svg>

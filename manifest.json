@@ -1,0 +1,68 @@
+{
+  "manifest_version": 2,
+  "name": "Everforest Dark Hard for Firefox",
+  "version": "1.0.0",
+  "author": "Yamil Villarreal",
+  "description": "A clean dark Firefox theme inspired by Everforest Dark Hard, with deep green-gray surfaces and warm natural accents.",
+  "icons": {
+    "32": "icons/everforest-dark-hard-32.png",
+    "64": "icons/everforest-dark-hard-64.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "everforest-dark-hard@yamil.villarreal",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#1E2326",
+      "frame_inactive": "#1E2326",
+      "tab_background_text": "#859289",
+      "tab_text": "#D3C6AA",
+      "tab_selected": "#272E33",
+      "tab_line": "#A7C080",
+      "tab_loading": "#83C092",
+      "toolbar": "#272E33",
+      "toolbar_text": "#D3C6AA",
+      "bookmark_text": "#D3C6AA",
+      "icons": "#83C092",
+      "icons_attention": "#DBBC7F",
+      "button_background_hover": "#374145",
+      "button_background_active": "#3C4841",
+      "toolbar_field": "#2E383C",
+      "toolbar_field_text": "#D3C6AA",
+      "toolbar_field_focus": "#2E383C",
+      "toolbar_field_text_focus": "#D3C6AA",
+      "toolbar_field_border": "#414B50",
+      "toolbar_field_border_focus": "#A7C080",
+      "toolbar_field_highlight": "#3C4841",
+      "toolbar_field_highlight_text": "#D3C6AA",
+      "toolbar_top_separator": "#1E2326",
+      "toolbar_bottom_separator": "#414B50",
+      "toolbar_vertical_separator": "#414B50",
+      "sidebar": "#1E2326",
+      "sidebar_text": "#D3C6AA",
+      "sidebar_highlight": "#3C4841",
+      "sidebar_highlight_text": "#D3C6AA",
+      "sidebar_border": "#414B50",
+      "popup": "#2E383C",
+      "popup_text": "#D3C6AA",
+      "popup_border": "#495156",
+      "popup_highlight": "#3C4841",
+      "popup_highlight_text": "#D3C6AA",
+      "ntp_background": "#272E33",
+      "ntp_card_background": "#2E383C",
+      "ntp_text": "#D3C6AA"
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    }
+  }
+}
