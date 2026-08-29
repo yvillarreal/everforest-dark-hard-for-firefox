@@ -1,10 +1,11 @@
 {
   "manifest_version": 2,
   "name": "Everforest Dark Hard for Firefox",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Yamil Villarreal",
-  "description": "A clean dark Firefox theme inspired by Everforest Dark Hard, with deep green-gray surfaces and warm natural accents.",
+  "description": "A polished static Firefox theme inspired by Everforest Dark Hard, with calm green-gray surfaces, warm text, and high-contrast focus states.",
   "icons": {
+    "16": "icons/everforest-dark-hard-16.png",
     "32": "icons/everforest-dark-hard-32.png",
     "64": "icons/everforest-dark-hard-64.png"
   },
@@ -22,11 +23,11 @@
   "theme": {
     "colors": {
       "frame": "#1E2326",
-      "frame_inactive": "#1E2326",
+      "frame_inactive": "#272E33",
       "tab_background_text": "#859289",
-      "tab_text": "#D3C6AA",
-      "tab_selected": "#5D6A61",
-      "tab_line": "#A7C080",
+      "tab_text": "#1E2326",
+      "tab_selected": "#A7C080",
+      "tab_line": "#1E2326",
       "tab_loading": "#83C092",
       "toolbar": "#272E33",
       "toolbar_text": "#D3C6AA",
@@ -34,10 +35,10 @@
       "icons": "#D3C6AA",
       "icons_attention": "#DBBC7F",
       "button_background_hover": "#56635B",
-      "button_background_active": "#5D6A61",
+      "button_background_active": "#3C4841",
       "toolbar_field": "#2E383C",
       "toolbar_field_text": "#D3C6AA",
-      "toolbar_field_focus": "#2E383C",
+      "toolbar_field_focus": "#374145",
       "toolbar_field_text_focus": "#D3C6AA",
       "toolbar_field_border": "#414B50",
       "toolbar_field_border_focus": "#A7C080",

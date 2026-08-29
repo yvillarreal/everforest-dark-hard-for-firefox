@@ -1,0 +1,49 @@
+name: Validate Firefox theme
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-firefox-theme-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate static theme
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Validate manifest, colors, and icons
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_theme.py
+
+      - name: Lint Firefox theme
+        shell: bash
+        run: npx --yes web-ext@10.6.0 lint --source-dir . --ignore-files 'scripts/**' 'docs/**' 'dist/**'
+
+      - name: Build and inspect clean XPI
+        shell: bash
+        run: |
+          set -euo pipefail
+          package_path="$(mktemp --suffix=.xpi)"
+          bash scripts/package_theme.sh "$package_path"
+          sha256sum "$package_path"
+          unzip -Z1 "$package_path"
+
+      - name: Check repository whitespace
+        shell: bash
+        run: git diff --check

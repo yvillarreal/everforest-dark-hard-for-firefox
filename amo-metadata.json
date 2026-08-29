@@ -1,11 +1,11 @@
 {
   "summary": {
-    "en-US": "A clean dark Firefox theme inspired by Everforest Dark Hard, with deep green-gray surfaces and warm natural accents.",
-    "es": "Tema oscuro y limpio para Firefox inspirado en Everforest Dark Hard, con superficies verde grisáceas y acentos cálidos."
+    "en-US": "A polished static Firefox theme inspired by Everforest Dark Hard, with deep green-gray surfaces and warm natural accents.",
+    "es": "Tema estático y pulido para Firefox inspirado en Everforest Dark Hard, con superficies verde grisáceas y acentos cálidos."
   },
   "description": {
-    "en-US": "Everforest Dark Hard for Firefox brings the same calm, warm palette used across Ghostty, Sublime Text, and Codex to the Firefox interface. It styles tabs, the toolbar, the address field, menus, sidebars, and the new tab page. The theme is static, contains no scripts, requests no permissions, connects to no external services, and collects no data.",
-    "es": "Everforest Dark Hard for Firefox lleva a Firefox la misma paleta cálida y serena utilizada en Ghostty, Sublime Text y Codex. Personaliza pestañas, barra de herramientas, barra de direcciones, menús, paneles laterales y nueva pestaña. Es un tema estático, no contiene scripts, no solicita permisos, no se conecta a servicios externos y no recopila datos."
+    "en-US": "Everforest Dark Hard for Firefox styles tabs, the toolbar, the address field, menus, sidebars, and the new tab page with a calm, warm palette. The active tab uses a light green surface to keep dark external favicons legible. The theme is static, contains no scripts, requests no permissions, connects to no external services, and collects no data.",
+    "es": "Everforest Dark Hard for Firefox personaliza pestañas, barra de herramientas, barra de direcciones, menús, paneles laterales y nueva pestaña con una paleta cálida y serena. La pestaña activa utiliza una superficie verde clara para mantener legibles los favicons externos oscuros. Es un tema estático, no contiene scripts, no solicita permisos, no se conecta a servicios externos y no recopila datos."
   },
   "categories": [
     "nature"
@@ -13,8 +13,8 @@
   "version": {
     "license": "MIT",
     "release_notes": {
-      "en-US": "Improved contrast for selected tabs and toolbar controls, especially with dark external icons.",
-      "es": "Mejora del contraste en pestañas seleccionadas y controles de la barra, especialmente con iconos externos oscuros."
+      "en-US": "Refined active-tab contrast, focus states, pressed controls, and optimized theme icons.",
+      "es": "Mejora del contraste de la pestaña activa, los estados de foco, los controles presionados y los iconos optimizados del tema."
     },
     "approval_notes": "Static theme only. No JavaScript, permissions, network access, remote resources, or data collection. The palette is an independent port inspired by Everforest; attribution and license are included in NOTICE.md and LICENSE."
   }

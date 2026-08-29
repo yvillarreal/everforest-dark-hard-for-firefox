@@ -24,6 +24,7 @@ jobs:
   release:
     name: Build and publish release
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     env:
@@ -32,7 +33,7 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
@@ -47,7 +48,7 @@ jobs:
           fi
 
           if [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Version must use the format MAJOR.MINOR.PATCH, for example 1.1.0."
+            echo "::error::Version must use the format MAJOR.MINOR.PATCH, for example 1.0.2."
             exit 1
           fi
 
@@ -57,14 +58,11 @@ jobs:
             exit 1
           fi
 
-          if [[ "$(jq -r '.manifest_version // empty' manifest.json)" != "2" ]]; then
-            echo "::error::This workflow packages the Manifest V2 Firefox theme."
-            exit 1
-          fi
+          python3 scripts/validate_theme.py --version "$RELEASE_VERSION"
 
       - name: Lint theme
         shell: bash
-        run: npx --yes web-ext@10.6.0 lint --source-dir .
+        run: npx --yes web-ext@10.6.0 lint --source-dir . --ignore-files 'scripts/**' 'docs/**' 'dist/**'
 
       - name: Build and verify XPI
         id: package
@@ -76,24 +74,18 @@ jobs:
           checksums="dist/SHA256SUMS"
 
           rm -f "$package" "$checksums"
-          zip -q -r "$package" \
-            manifest.json \
-            icons/everforest-dark-hard-32.png \
-            icons/everforest-dark-hard-64.png \
-            LICENSE \
-            NOTICE.md
+          bash scripts/package_theme.sh "$package"
 
           if [[ "$(unzip -Z1 "$package" | head -n1)" != "manifest.json" ]]; then
             echo "::error::manifest.json must be at the XPI root."
             exit 1
           fi
 
-          if unzip -Z1 "$package" | grep -Eq '(^|/)[^/]+\.js$'; then
-            echo "::error::The theme package must not contain JavaScript."
+          if unzip -Z1 "$package" | grep -Eq '(^|/)[^/]+\.(js|mjs)$'; then
+            echo "::error::The theme package must not contain executable JavaScript."
             exit 1
           fi
 
-          unzip -t "$package"
           (
             cd dist
             sha256sum "$(basename "$package")" > "$(basename "$checksums")"
@@ -112,6 +104,7 @@ jobs:
           set -euo pipefail
 
           if git ls-remote --exit-code --refs origin "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            git fetch --quiet origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
             tag_commit="$(git rev-list -n 1 "$RELEASE_TAG")"
             if [[ "$tag_commit" != "$GITHUB_SHA" ]]; then
               echo "::error::Tag $RELEASE_TAG already exists on a different commit."
@@ -139,7 +132,7 @@ jobs:
             "$PACKAGE_PATH"
             "$CHECKSUM_PATH"
             --verify-tag
-            --title "Everforest Dark Hard for Firefox $RELEASE_TAG"
+            --title "Everforest Dark Hard for Firefox ${RELEASE_VERSION}"
             --generate-notes
           )
 
