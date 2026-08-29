@@ -11,10 +11,6 @@ ni ejecutar código.
 
 ![Vista general de Everforest Dark Hard](docs/screenshots/firefox-theme-overview.png)
 
-El tema utiliza un verde Everforest claro para la pestaña activa, de modo que
-los favicons externos oscuros se distingan con facilidad mientras el resto del
-navegador conserva una apariencia oscura y serena.
-
 ![Pestaña activa y favicon oscuro](docs/screenshots/firefox-theme-dark-favicon.png)
 
 Las capturas son imágenes reales de Firefox creadas con un perfil de prueba
@@ -82,7 +78,7 @@ versión:
 
 1. Actualiza el campo `version` de `manifest.json` con `MAJOR.MINOR.PATCH`.
 2. Abre **Actions → Release Firefox theme → Run workflow**.
-3. Introduce la misma versión sin el prefijo `v`, por ejemplo `1.0.2`.
+3. Introduce la misma versión sin el prefijo `v`, por ejemplo `1.0.3`.
 4. Marca **pre-release** únicamente si la versión aún no está lista para uso
    general.
 

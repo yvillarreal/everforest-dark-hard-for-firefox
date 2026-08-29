@@ -2,12 +2,17 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-output_path="${1:-$repo_root/dist/everforest-dark-hard-for-firefox-1.0.2.xpi}"
+cd "$repo_root"
+manifest_version="$(python3 -c 'import json, pathlib; print(json.loads(pathlib.Path("manifest.json").read_text())["version"])' 2>/dev/null || true)"
+if [[ -z "$manifest_version" ]]; then
+  echo "ERROR: could not read version from manifest.json." >&2
+  exit 1
+fi
+output_path="${1:-$repo_root/dist/everforest-dark-hard-for-firefox-${manifest_version}.xpi}"
 output_dir="$(dirname "$output_path")"
 mkdir -p "$output_dir"
 rm -f "$output_path"
 
-cd "$repo_root"
 zip -q -r "$output_path" \
   manifest.json \
   icons/everforest-dark-hard-16.png \

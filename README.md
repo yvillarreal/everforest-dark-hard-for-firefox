@@ -10,10 +10,6 @@ to the browser interface without modifying web pages or running code.
 
 ![Everforest Dark Hard overview](docs/screenshots/firefox-theme-overview.png)
 
-The theme uses a light Everforest green for the active tab so dark external
-favicons remain easy to identify while the rest of the browser stays calm and
-dark.
-
 ![Active tab and dark favicon](docs/screenshots/firefox-theme-dark-favicon.png)
 
 The screenshots are real Firefox captures created with a clean test profile.
@@ -80,7 +76,7 @@ Releases are prepared after a version update has been merged into `main`:
 
 1. Update the `version` field in `manifest.json` using `MAJOR.MINOR.PATCH`.
 2. Open **Actions → Release Firefox theme → Run workflow**.
-3. Enter the same version without the `v` prefix, for example `1.0.2`.
+3. Enter the same version without the `v` prefix, for example `1.0.3`.
 4. Mark **pre-release** only when the version is not ready for general use.
 
 The workflow validates the source, runs the same checks as CI, builds a clean

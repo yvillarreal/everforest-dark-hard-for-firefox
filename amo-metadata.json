@@ -13,8 +13,8 @@
   "version": {
     "license": "MIT",
     "release_notes": {
-      "en-US": "Refined active-tab contrast, focus states, pressed controls, and optimized theme icons.",
-      "es": "Mejora del contraste de la pestaña activa, los estados de foco, los controles presionados y los iconos optimizados del tema."
+      "en-US": "Documentation cleanup and release metadata refinement for the polished static theme.",
+      "es": "Limpieza de la documentación y mejora de los metadatos de release del tema estático."
     },
     "approval_notes": "Static theme only. No JavaScript, permissions, network access, remote resources, or data collection. The palette is an independent port inspired by Everforest; attribution and license are included in NOTICE.md and LICENSE."
   }
